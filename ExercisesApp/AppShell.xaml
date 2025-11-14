@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ExercisesApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:ExercisesApp.Pages"
+    TitleColor="White"
+    BackgroundColor="#0B1220"
+    ForegroundColor="White">
+
+    
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="12">
+                <Label
+                    Text="{Binding Title}"
+                    FontSize="16"
+                    TextColor="White">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding Title}" Value="Exercise 1">
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding Title}" Value="Exercise 2">
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding Title}" Value="Exercise 3">
+                            <Setter Property="TextColor" Value="Black" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.FlyoutHeader>
+        <Grid Padding="16">
+            <Label Text="Exercises App" FontSize="24" FontAttributes="Bold" />
+            <Label Text=".NET MAUI • Windows &amp; Android" TextColor="{StaticResource MutedFg}" />
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Exercise 1" Route="exercise1" FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent Title="Exercise 1" ContentTemplate="{DataTemplate pages:Exercise1Page}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Exercise 2" Route="exercise2" FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent Title="Exercise 2" ContentTemplate="{DataTemplate pages:Exercise2Page}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Exercise 3" Route="exercise3" FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent Title="Exercise 3" ContentTemplate="{DataTemplate pages:Exercise3Page}" />
+    </FlyoutItem>
+</Shell>

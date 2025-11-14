@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ExercisesApp.ViewModels"
+             xmlns:models="clr-namespace:ExercisesApp.Models"
+             x:Class="ExercisesApp.Pages.Exercise3Page"
+             x:DataType="vm:Exercise3ViewModel"
+             Title="Exercise 3">
+
+    <Grid ColumnDefinitions="3*,2*" ColumnSpacing="0" Padding="0">
+
+        <!-- Left: image + JS (WebView bound to Html in VM) -->
+        <Border Grid.Column="0"
+            StrokeThickness="0"
+            Padding="0"
+            Margin="0"
+            BackgroundColor="Transparent">
+            <WebView x:Name="AnnotatorWebView"
+               HorizontalOptions="FillAndExpand"
+               VerticalOptions="FillAndExpand">
+                <WebView.Source>
+                    <HtmlWebViewSource Html="{Binding Html}" />
+                </WebView.Source>
+            </WebView>
+        </Border>
+
+        <!-- Right: rectangles info (bound to Rects in VM) -->
+        <Frame Grid.Column="1"
+           Padding="12"
+           Margin="0"
+           CornerRadius="18"
+           HasShadow="True"
+           BackgroundColor="#111827"
+           BorderColor="#334155">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Rectangles"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+                <CollectionView ItemsSource="{Binding Rects}">
+                    <CollectionView.EmptyView>
+                        <Label Text="Draw on the image to add rectangles."
+                   Opacity="0.7" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:RectInfo">
+                            <Frame CornerRadius="14"
+                     Padding="12"
+                     Margin="0,8,0,0"
+                     HasShadow="True"
+                     BackgroundColor="#111827"
+                     BorderColor="#334155">
+                                <VerticalStackLayout Spacing="6">
+
+                                    <Label Text="{Binding Id, StringFormat='Rect #{0}'}"
+                         FontAttributes="Bold" />
+
+                                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                        ColumnSpacing="10">
+                                        <Label Text="X:" />
+                                        <Label Grid.Column="1"
+                           FontFamily="Consolas, 'Courier New', monospace"
+                           Text="{Binding X, StringFormat='{}{0:F0}'}" />
+                                        <Label Grid.Column="2" Text="Y:" />
+                                        <Label Grid.Column="3"
+                           FontFamily="Consolas, 'Courier New', monospace"
+                           Text="{Binding Y, StringFormat='{}{0:F0}'}" />
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                        ColumnSpacing="10">
+                                        <Label Text="W:" />
+                                        <Label Grid.Column="1"
+                           FontFamily="Consolas, 'Courier New', monospace"
+                           Text="{Binding Width, StringFormat='{}{0:F0}'}" />
+                                        <Label Grid.Column="2" Text="H:" />
+                                        <Label Grid.Column="3"
+                           FontFamily="Consolas, 'Courier New', monospace"
+                           Text="{Binding Height, StringFormat='{}{0:F0}'}" />
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>

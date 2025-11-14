@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExercisesApp.Pages.ItemDetailPage"
+             Title="Item Details">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Title"/>
+                    <Entry Text="{Binding Item.Title}" Placeholder="Enter a title" />
+
+                    <Label Text="Description"/>
+                    <Editor Text="{Binding Item.Description}"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="80" />
+
+                    <Label Text="Date"/>
+                    <DatePicker Date="{Binding Item.Date}" />
+
+                    <Label Text="Image URL"/>
+                    <Entry Text="{Binding Item.ImageUrl}" Placeholder="https://..." />
+                    <Image Source="{Binding Item.ImageUrl}" Aspect="AspectFill" HeightRequest="180"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Button Text="Cancel"
+                                BackgroundColor="#334155"
+                                Command="{Binding CancelCommand}" />
+                        <Button Grid.Column="1"
+                                Text="Save"
+                                Command="{Binding SaveCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
